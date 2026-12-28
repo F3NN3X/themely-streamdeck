@@ -223,7 +223,7 @@ test("who was sent away is told so, and has no key any more", { timeout: 60_000 
 	await letIn();
 	await deck.shows("page", "Game Desk");
 	const logs = readdirSync(join(folder, "logs")).map((file) => readFileSync(join(folder, "logs", file), "utf8"));
-	assert.ok(logs.join("").includes("locked"), "the log says why a press did nothing");
+	assert.match(logs.join(""), /unlock/i, "the log says why a press did nothing");
 	for (const secret of [key, deck.global.key]) assert.ok(!logs.join("").includes(secret), "no key is in the log");
 });
 
