@@ -35,9 +35,9 @@ const LONGEST_PAUSE = 30_000;
 /** What can stand in a header, so no error ever has the key in it. */
 const KEY = /^[\w.~+/=-]{8,512}$/;
 
-const NO_ANSWER = "Sidegrid doesn't answer.";
-const STRANGE = "Something answers there, but not as Sidegrid 2 does.";
-const AS_DISPLAY = 'It was let in as a display. Remove that display in Sidegrid, get another code, and press "Connect a Stream Deck or another remote".';
+const NO_ANSWER = "Sidegrid isn't responding.";
+const STRANGE = "Something answers at this address, but it isn't Sidegrid.";
+const AS_DISPLAY = 'It was paired as a display. Unpair that display in Sidegrid, get a new code, and choose "Connect a Stream Deck or another remote".';
 
 const bearer = (key: string) => ({ Authorization: `Bearer ${key}` });
 
@@ -308,6 +308,6 @@ export class Link {
 			}
 			if (look && look.status !== 202 && look.status < 500 && look.status !== 429) break;
 		}
-		return "This code is no good any more. Ask for another one.";
+		return "This code has expired. Get a new one.";
 	}
 }

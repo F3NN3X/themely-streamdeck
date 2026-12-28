@@ -6,7 +6,7 @@ alerts, control the kiosk displays, follow your coding agents and show live Info
 Keys are drawn in Studio's own theme colours with its page icons. Changes per version are in
 [CHANGELOG.md](CHANGELOG.md).
 
-**This plugin gets no new versions.** It is for InfoPanel Studio, and for Sidegrid before 2.0. For Sidegrid 2.0 there is [another one](../README.md).
+**This plugin gets no new versions.** It is for InfoPanel Studio. For Sidegrid there is [another one](../README.md).
 
 ## Requirements
 

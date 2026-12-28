@@ -66,8 +66,8 @@ after(async () => {
 });
 
 test("it is let in with a code, and never as a display", { timeout: 60_000 }, async () => {
-	await deck.shows("page", "Not let in See settings");
-	await deck.shows("dial", "See settings, Not let in");
+	await deck.shows("page", "Not paired See settings");
+	await deck.shows("dial", "See settings, Not paired");
 	deck.press("page");
 	await deck.until(() => deck.keys.get("page").showAlert === 1, "the sign that it can't");
 	deck.openSettings("page");
@@ -215,11 +215,11 @@ test("who was sent away is told so, and has no key any more", { timeout: 60_000 
 	const { key } = deck.global;
 	const { remotes } = await server.ask("GET", "/api/remotes");
 	await server.ask("DELETE", `/api/remotes/${remotes[0].id}`);
-	await deck.shows("page", "Sent away See settings");
+	await deck.shows("page", "Unpaired See settings");
 	assert.deepEqual(deck.global, { address: server.address, away: true });
 	await deck.stopPlugin();
 	await deck.startPlugin();
-	await deck.until(() => deck.words("next") === "Sent away See settings", "that it still knows");
+	await deck.until(() => deck.words("next") === "Unpaired See settings", "that it still knows");
 	await letIn();
 	await deck.shows("page", "Game Desk");
 	const logs = readdirSync(join(folder, "logs")).map((file) => readFileSync(join(folder, "logs", file), "utf8"));
@@ -252,7 +252,7 @@ test("it follows to another port, and doesn't believe a dead connection", { time
 		// The key only goes where it came from.
 		const { asked } = silent;
 		deck.ask("page", { event: "address", address: `http://localhost:${port}` });
-		await deck.until(() => deck.words("next") === "Not let in See settings", "that it has no key for there");
+		await deck.until(() => deck.words("next") === "Not paired See settings", "that it has no key for there");
 		assert.equal(silent.asked, asked);
 		deck.ask("page", { event: "address", address: server.address });
 		await deck.shows("page", "Game Desk");
@@ -278,7 +278,7 @@ test("it goes on asking where its key is not known for a while", { timeout: 60_0
 	await once(other, "listening");
 	try {
 		deck.ask("page", { event: "address", address: `http://127.0.0.1:${other.address().port}` });
-		await deck.shows("page", "Sent away See settings");
+		await deck.shows("page", "Unpaired See settings");
 		assert.equal(deck.global.key, key);
 		await deck.shows("page", "Game Desk", 20_000);
 	} finally {
