@@ -5,15 +5,15 @@ const at = (id) => document.getElementById(id);
 const TITLES = {
 	starting: "Looking for Sidegrid",
 	here: "Connected",
-	"not-let-in": "Not let in yet",
-	away: "Sent away",
+	"not-let-in": "Not paired yet",
+	away: "Unpaired",
 	gone: "Sidegrid isn't there",
 };
 const SAYS = {
 	starting: "",
-	here: "To end this, send the remote away in Sidegrid, under Screens.",
-	"not-let-in": "Sidegrid has to let this Stream Deck in once. Get a code here, and type it in Sidegrid.",
-	away: "Sidegrid doesn't know this Stream Deck any more. To use the keys again, get a new code and type it in Sidegrid.",
+	here: "To end this, unpair the remote in Sidegrid, under Screens.",
+	"not-let-in": "Pair this Stream Deck with Sidegrid once: get a code here, and type it in Sidegrid.",
+	away: "Sidegrid no longer knows this Stream Deck. To use the keys again, get a new code and type it in Sidegrid.",
 };
 
 /** The address as it was last told. One that is being typed is only written over when this is another one. */

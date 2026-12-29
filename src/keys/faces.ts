@@ -54,8 +54,8 @@ export interface Kind {
 const SEE = "See settings";
 
 export const TROUBLES: Record<Exclude<Status, "starting" | "here">, Face> = {
-	"not-let-in": { icon: "key", text: "Not let in", small: SEE },
-	away: { icon: "away", text: "Sent away", small: SEE, tone: "bad" },
+	"not-let-in": { icon: "key", text: "Not paired", small: SEE },
+	away: { icon: "away", text: "Unpaired", small: SEE, tone: "bad" },
 	gone: { icon: "gone", text: "No Sidegrid", small: SEE, tone: "off" },
 };
 
@@ -109,7 +109,7 @@ const turn = (id: "next" | "back"): Kind => ({
 		const icon = id === "next" ? "right" : "left";
 		const locked = areLocked(displays);
 		const [one] = displays;
-		if (displays.length > 1 || !one) return { icon, text: id === "next" ? "Next page" : "Page before", locked };
+		if (displays.length > 1 || !one) return { icon, text: id === "next" ? "Next page" : "Previous page", locked };
 		const page = turned(one, id === "next" ? 1 : -1);
 		return page ? { icon, text: page.title, locked } : missing(icon, "No page");
 	},
@@ -194,7 +194,7 @@ const reload: Kind = {
 	id: "reload",
 	needsDisplay: true,
 	saysDone: true,
-	face: () => ({ icon: "reload", text: "Load again" }),
+	face: () => ({ icon: "reload", text: "Reload" }),
 	press: ({ displays }) => (displays.some((one) => one.connected) ? { reload: true } : undefined),
 };
 

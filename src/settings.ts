@@ -97,7 +97,7 @@ export function serveSettings(link: Link): void {
 		else if (event === "address") {
 			const address = addressOf(typed);
 			if (address) link.moveTo(address);
-			void connection(address ? undefined : "This is no address. It looks like http://127.0.0.1:3922.");
+			void connection(address ? undefined : "That isn't an address. An address looks like http://127.0.0.1:3922.");
 		}
 	});
 }
